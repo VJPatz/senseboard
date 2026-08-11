@@ -1,6 +1,6 @@
 # 📡 SenseBoard
 
-> Universal IoT sensor dashboard — simulate, detect anomalies, and analyse 58 sensors in real time. No hardware required.
+> Universal IoT sensor dashboard — simulate, detect anomalies, and analyse 58 sensors in real time.
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)](https://python.org)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.32+-red?logo=streamlit)](https://streamlit.io)
