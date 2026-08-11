@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Secrets — NEVER commit
+.env
+mosquitto/passwd
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Data exports
+*.csv
+*.json
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker volumes (if bind-mounted locally)
+mosquitto/data/
+mosquitto/log/

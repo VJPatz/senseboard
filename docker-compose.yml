@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  senseboard:
+    build: .
+    container_name: senseboard
+    ports:
+      - "8501:8501"
+    environment:
+      - MQTT_BROKER_IP=mosquitto        # pre-fills the Hardware tab
+      - MQTT_BROKER_PORT=1883
+      - MQTT_NODE_ID=node01
+    env_file:
+      - .env                            # optional: MQTT_USER, MQTT_PASS
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: senseboard-mqtt
+    ports:
+      - "1883:1883"                     # MQTT (LAN / ESP32)
+      - "9001:9001"                     # WebSocket (browser clients)
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "localhost", "-t", "health", "-m", "ping", "-q", "0"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
