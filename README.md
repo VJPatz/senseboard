@@ -7,7 +7,7 @@
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4+-orange?logo=scikitlearn)](https://scikit-learn.org)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
 
-**[▶ Live Demo](https://your-app.streamlit.app) · [📺 Watch the Demo](https://youtube.com/your-video)**
+**[▶ Live Demo](https://senseboard.streamlit.app/) · [📺 Watch the Demo](https://youtube.com/your-video)**
 
 ---
 
